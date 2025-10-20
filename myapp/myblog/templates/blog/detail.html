@@ -1,0 +1,6 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css'%}">
+<h1>{{ post.title }}</h1>
+<p><em>Posted on: {{ post.date_posted }}</em></p>
+<P>{{ post.content }}</P>
+<a href="/"> Back to home</a>

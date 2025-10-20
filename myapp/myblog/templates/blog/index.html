@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <h1>Welcome, {{ name }}</h1>
+
+    {% for post in posts %}
+        <h2>{{ post.title }}</h2>
+        <P>{{ post.content|truncatewords:20 }}</P>
+        <a href="{% url 'myblog:post_detail' post.pk %}">Read more</a>
+        <hr>
+    {% endfor %}
+    <!-- <ul>
+        {% for post in posts %}
+            <li>{{post.title}}</li>
+        {% endfor %}
+    </ul> -->
+</body>
+</html>
